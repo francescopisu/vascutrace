@@ -1,0 +1,32 @@
+[project]
+name = "vascutrace"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Francesco Pisu", email = "frapisu9@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "mlx>=0.32.2",
+    "nibabel>=5.4.2",
+    "numpy>=2.5.3",
+    "omegaconf>=2.3.1",
+    "pandas>=3.0.5",
+    "simpleitk>=2.5.6",
+]
+
+[project.scripts]
+vascutrace = "vascutrace.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.12.5,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+    "ruff>=0.16.8",
+]
