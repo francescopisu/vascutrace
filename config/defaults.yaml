@@ -1,0 +1,9 @@
+data:
+  manifest_path: /Users/francescopisu/Workspace/data/vascutrace_ASOCA_annotations/manifest.csv
+  ccta_root: /Users/francescopisu/Workspace/data/ASOCA
+  annotation_root: /Users/francescopisu/Workspace/data/vascutrace_ASOCA_annotations
+  output_root: /Users/francescopisu/Workspace/data/vascutrace_outputs
+
+misc:
+  seed: 42
+  device: gpu
