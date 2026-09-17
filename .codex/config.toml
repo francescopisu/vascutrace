@@ -1,0 +1,21 @@
+# Project-scoped Codex defaults. This layer is active only after the repository
+# is trusted by the local Codex client.
+model = "gpt-5.6-sol"
+model_reasoning_effort = "high"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"
+web_search = "cached"
+
+[shell_environment_policy]
+# uv's default user cache is outside the workspace sandbox. Put its cache in a
+# writable temporary location so normal `uv run ...` checks stay frictionless.
+set = { UV_CACHE_DIR = "/tmp/vascutrace-uv-cache" }
+
+[features]
+multi_agent = true
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 3
+default_subagent_model = "gpt-5.6-sol"
+default_subagent_reasoning_effort = "high"

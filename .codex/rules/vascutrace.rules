@@ -1,0 +1,39 @@
+# These rules require a fresh human approval before project agents can escalate
+# publishing, history rewriting, destructive Git, or privileged shell commands
+# outside the sandbox.
+
+prefix_rule(
+    pattern = ["git", "commit"],
+    decision = "prompt",
+    justification = "Only the user may explicitly initiate a commit.",
+)
+
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Only the user may explicitly initiate publishing.",
+)
+
+prefix_rule(
+    pattern = ["git", ["reset", "clean", "restore", "checkout", "switch"]],
+    decision = "prompt",
+    justification = "Use read-only Git inspection and ask the user before destructive worktree or history operations.",
+)
+
+prefix_rule(
+    pattern = ["git", "branch", ["-D", "--delete"]],
+    decision = "prompt",
+    justification = "Do not delete branches autonomously.",
+)
+
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "prompt",
+    justification = "Privileged commands are outside this repository harness.",
+)
+
+prefix_rule(
+    pattern = ["rm", ["-rf", "-fr", "--recursive"]],
+    decision = "prompt",
+    justification = "Use a scoped, recoverable deletion after explicit user approval.",
+)
